@@ -1,6 +1,7 @@
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/lib/data";
+import { siteConfig, socialLinks } from "@/lib/data";
+import { MotionProvider } from "@/components/ui/animations";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -8,9 +9,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const mono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -21,15 +22,13 @@ export const metadata = {
   keywords: [
     "Gaurav Singh",
     "IIT Jodhpur",
-    "SDE Intern",
-    "Software Development Engineer",
-    "Backend Systems",
+    "Software Engineer",
+    "Backend Engineer",
     "Systems Programming",
     "Distributed Systems",
-    "Competitive Programming",
-    "LeetCode",
-    "C++",
+    "OpenTelemetry",
     "Go",
+    "C++",
     "Mini Redis",
     "Portfolio",
   ],
@@ -48,13 +47,12 @@ export const metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  icons: {
-    icon: "/favicon.svg",
-  },
+  robots: { index: true, follow: true },
+  icons: { icon: "/favicon.svg" },
+};
+
+export const viewport = {
+  themeColor: "#08090B",
 };
 
 export default function RootLayout({ children }) {
@@ -62,33 +60,34 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.name,
-    jobTitle: "Student",
+    jobTitle: siteConfig.role,
     description: siteConfig.description,
-    email: siteConfig.email,
+    email: `mailto:${siteConfig.email}`,
     url: siteConfig.url,
+    sameAs: [socialLinks.github.url, socialLinks.linkedin.url, socialLinks.leetcode.url],
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "Indian Institute of Technology Jodhpur",
+      name: siteConfig.education.institution,
     },
     knowsAbout: [
       "Backend Systems",
       "Distributed Systems",
       "Systems Programming",
-      "Data Structures and Algorithms",
-      "C++",
       "Concurrency",
-      "TCP/IP Networking",
+      "Go",
+      "C++",
+      "OpenTelemetry",
     ],
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="font-sans bg-background text-text-primary antialiased">
+    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+      <body className="bg-background font-sans text-text-primary antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

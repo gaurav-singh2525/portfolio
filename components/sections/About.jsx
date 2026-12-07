@@ -1,141 +1,80 @@
 "use client";
 
-import { Cpu, Server, Network, Layers } from "lucide-react";
-import { SectionHeading, GlassCard } from "@/components/ui";
-import {
-  FadeIn,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/ui/animations";
-import { aboutTimeline, siteConfig } from "@/lib/data";
+import { Cpu, GraduationCap, Network, Server, Sparkles } from "lucide-react";
+import { Card, SectionHeading } from "@/components/ui";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/animations";
+import { focusAreas, siteConfig } from "@/lib/data";
 
-const interests = [
-  {
-    icon: Server,
-    title: "Backend Engineering",
-    description:
-      "Learning to design APIs, services, and data layers through hands-on projects.",
-  },
-  {
-    icon: Cpu,
-    title: "Systems Programming",
-    description:
-      "C/C++ development — sockets, memory management, thread pools, and performance.",
-  },
-  {
-    icon: Network,
-    title: "Distributed Systems",
-    description:
-      "Exploring fault tolerance, job queues, coordination, and service architecture.",
-  },
-  {
-    icon: Layers,
-    title: "Concurrency & Networking",
-    description:
-      "Multithreading, synchronization primitives, TCP/IP, and parallel processing.",
-  },
-];
+const icons = { server: Server, network: Network, cpu: Cpu, sparkles: Sparkles };
 
 export function About() {
+  const { education } = siteConfig;
+
   return (
-    <section id="about" className="section-padding relative">
+    <section id="about" className="section-padding border-t border-border">
       <div className="section-container">
         <FadeIn>
           <SectionHeading
+            index="01"
             label="About"
-            title="Student, Learner, Problem Solver"
-            description="Music | Coding | Movies | Exploring Places"
+            title="Engineer who cares about what happens under load."
           />
         </FadeIn>
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <FadeIn direction="left">
-            <div className="space-y-6">
-              <p className="text-base leading-relaxed text-text-secondary sm:text-lg">
-                I&apos;m a 3rd-year Electrical Engineering student at{" "}
-                <span className="text-accent font-medium">IIT Jodhpur</span> (Batch
-                2024–2028) with a strong interest in software development —
-                especially backend systems, systems programming, and distributed
-                systems.
-              </p>
-              <p className="text-base leading-relaxed text-text-secondary sm:text-lg">
-                Outside of coding, you'll usually find me listening to music,
-                watching story-driven movies, exploring new places, or playing
-                badminton. I enjoy discovering new experiences, meeting
-                different people, and learning from the stories and perspectives
-                they bring.
-              </p>
-              <p className="text-base leading-relaxed text-text-secondary sm:text-lg">
-                I&apos;m looking forward to get opportunities to work with
-                experienced engineers where I can learn from them and contribute
-                to real world projects.
-              </p>
-            </div>
-          </FadeIn>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
+          <FadeIn className="space-y-5 text-base leading-relaxed text-text-secondary sm:text-[17px]">
+            <p>
+              I&apos;m a 3rd-year Electrical Engineering student at{" "}
+              <span className="text-text-primary">IIT Jodhpur</span> who ended up spending most of
+              my time on software — specifically the parts that sit below the product: servers,
+              queues, caches and the concurrency that holds them together.
+            </p>
+            <p>
+              I learn by building things from first principles and measuring them. That has meant
+              writing a RESP-speaking database with a WAL in C++, a job queue that survives worker
+              crashes, and an LLM gateway with semantic caching. Since October 2026 I&apos;ve been
+              contributing to the{" "}
+              <span className="text-text-primary">OpenTelemetry Collector</span>, fixing goroutine
+              leaks, shutdown races and connection leaks with race-detector tests to prove them.
+            </p>
+            <p>
+              Away from the keyboard: music, story-driven movies, badminton and exploring new
+              places.
+            </p>
 
-          <FadeIn direction="right" delay={0.2}>
-            <StaggerContainer className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {interests.map((item) => (
-                <StaggerItem key={item.title}>
-                  <GlassCard className="p-5" glow>
-                    <item.icon className="mb-3 h-5 w-5 text-accent" />
-                    <h3 className="mb-1 font-display text-sm font-semibold text-text-primary">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-text-tertiary">
-                      {item.description}
-                    </p>
-                  </GlassCard>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </FadeIn>
-        </div>
-
-        <FadeIn delay={0.3}>
-          <div className="mt-16">
-            <h3 className="mb-8 text-center font-display text-xl font-semibold text-text-primary">
-              Journey
-            </h3>
-            <div className="relative">
-              <div className="absolute left-4 top-0 hidden h-full w-px bg-gradient-to-b from-border-strong via-border to-transparent md:left-1/2 md:block md:-translate-x-px" />
-
-              <div className="space-y-8">
-                {aboutTimeline.map((item, index) => (
-                  <FadeIn key={item.year + item.title} delay={index * 0.1}>
-                    <div
-                      className={`relative flex flex-col gap-4 md:flex-row ${
-                        index % 2 === 0 ? "md:flex-row-reverse" : ""
-                      }`}
-                    >
-                      <div className="hidden md:block md:w-1/2" />
-                      <div
-                        className={`md:w-1/2 ${
-                          index % 2 === 0
-                            ? "md:pr-12 md:text-right"
-                            : "md:pl-12"
-                        }`}
-                      >
-                        <GlassCard className="p-6">
-                          <span className="text-sm font-semibold text-accent">
-                            {item.year}
-                          </span>
-                          <h4 className="mt-1 font-display text-lg font-semibold text-text-primary">
-                            {item.title}
-                          </h4>
-                          <p className="mt-2 text-sm leading-relaxed text-text-tertiary">
-                            {item.description}
-                          </p>
-                        </GlassCard>
-                      </div>
-                      <div className="absolute left-4 top-6 hidden h-3 w-3 -translate-x-1/2 rounded-full border-2 border-accent bg-background md:left-1/2 md:block" />
-                    </div>
-                  </FadeIn>
-                ))}
+            <Card hover={false} className="mt-8 flex items-start gap-4 p-5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-strong bg-surface-alt">
+                <GraduationCap className="h-5 w-5 text-accent" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <p className="font-medium text-text-primary">{education.institution}</p>
+                  <p className="font-mono text-xs text-text-tertiary">{education.period}</p>
+                </div>
+                <p className="mt-1 text-sm text-text-secondary">
+                  {education.degree} · CGPA {education.cgpa}
+                </p>
               </div>
-            </div>
-          </div>
-        </FadeIn>
+            </Card>
+          </FadeIn>
+
+          <StaggerContainer className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            {focusAreas.map((area) => {
+              const Icon = icons[area.icon];
+              return (
+                <StaggerItem key={area.title}>
+                  <Card className="h-full p-5">
+                    <Icon className="h-5 w-5 text-accent" />
+                    <h3 className="mt-4 text-sm font-semibold text-text-primary">{area.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-text-tertiary">
+                      {area.description}
+                    </p>
+                  </Card>
+                </StaggerItem>
+              );
+            })}
+          </StaggerContainer>
+        </div>
       </div>
     </section>
   );

@@ -5,6 +5,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -14,7 +16,23 @@
   }
 
   ::selection {
-    @apply bg-accent/20 text-text-primary;
+    @apply bg-accent/25 text-text-primary;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-background;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
 }
 
@@ -24,20 +42,35 @@
   }
 
   .card-hover {
-    @apply transition-all duration-300 hover:border-border-strong hover:shadow-card-hover;
+    @apply transition-colors duration-300 hover:border-border-strong hover:bg-surface-alt;
   }
 
   .section-padding {
-    @apply px-4 py-24 sm:px-6 lg:px-8 lg:py-32;
+    @apply px-5 py-24 sm:px-6 lg:px-8 lg:py-28;
   }
 
   .section-container {
     @apply mx-auto max-w-6xl;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-badge border border-border bg-surface-alt px-2.5 py-1 font-mono text-[11px] text-text-secondary;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Faint engineering grid used behind the hero. */
+  .bg-grid {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mask-fade-b {
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
   }
 }
