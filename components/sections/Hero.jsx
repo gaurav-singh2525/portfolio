@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui";
-import { experience, heroMetrics, siteConfig, socialLinks } from "@/lib/data";
+import { experience as curatedExperience, heroMetrics, siteConfig, socialLinks } from "@/lib/data";
 
 const EASE = [0.25, 0.4, 0.25, 1];
 
@@ -20,10 +20,17 @@ function Reveal({ children, delay = 0, className = "" }) {
   );
 }
 
-function Terminal() {
-  const otel = experience[0];
-  const merged = otel.contributions.filter((c) => c.status === "merged");
+const TERMINAL_MAX_PRS = 5;
 
+function mergedPullRequests(experience) {
+  return experience
+    .flatMap((job) => job.contributions)
+    .filter((pr) => pr.status === "merged")
+    // Newest first when merge dates are known (live data); snapshot order otherwise.
+    .sort((a, b) => (b.mergedAt ?? "").localeCompare(a.mergedAt ?? ""));
+}
+
+function Terminal({ merged }) {
   return (
     <div className="card overflow-hidden shadow-card-lg">
       <div className="flex items-center gap-2 border-b border-border bg-surface-alt px-4 py-3">
@@ -57,8 +64,8 @@ function Terminal() {
             <span className="text-text-primary">gh pr list --author @me --state merged</span>
           </p>
           <ul className="mt-1 space-y-1">
-            {merged.map((pr) => (
-              <li key={pr.number} className="flex gap-2">
+            {merged.slice(0, TERMINAL_MAX_PRS).map((pr) => (
+              <li key={pr.url} className="flex gap-2">
                 <span className="shrink-0 text-merged">#{pr.number}</span>
                 <span className="truncate text-text-secondary">{pr.title}</span>
               </li>
@@ -74,7 +81,10 @@ function Terminal() {
   );
 }
 
-export function Hero() {
+export function Hero({ experience }) {
+  const merged = mergedPullRequests(experience);
+  const metrics = [{ value: String(merged.length), label: "Merged upstream PRs" }, ...heroMetrics];
+
   return (
     <section id="home" className="relative overflow-hidden pt-16">
       <div className="pointer-events-none absolute inset-0 bg-grid mask-fade-b" aria-hidden="true" />
@@ -89,7 +99,7 @@ export function Hero() {
             <div>
               <Reveal>
                 <a
-                  href={experience[0].orgUrl}
+                  href={curatedExperience[0].orgUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-surface/70 px-3.5 py-1.5 text-xs text-text-secondary backdrop-blur transition-colors hover:border-accent/50 hover:text-text-primary"
@@ -167,13 +177,13 @@ export function Hero() {
             </div>
 
             <Reveal delay={0.25}>
-              <Terminal />
+              <Terminal merged={merged} />
             </Reveal>
           </div>
 
           <Reveal delay={0.4}>
             <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-border bg-border sm:mt-20 lg:grid-cols-4">
-              {heroMetrics.map((m) => (
+              {metrics.map((m) => (
                 <div key={m.label} className="flex flex-col-reverse justify-end bg-surface p-5 sm:p-6">
                   <dt className="mt-1.5 text-xs leading-snug text-text-tertiary sm:text-sm">
                     {m.label}

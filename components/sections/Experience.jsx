@@ -3,7 +3,6 @@
 import { ArrowUpRight, GitMerge, GitPullRequest } from "lucide-react";
 import { Card, SectionHeading, StatusPill } from "@/components/ui";
 import { FadeIn } from "@/components/ui/animations";
-import { experience } from "@/lib/data";
 
 function ContributionList({ contributions }) {
   return (
@@ -42,7 +41,7 @@ function ContributionList({ contributions }) {
   );
 }
 
-export function Experience() {
+export function Experience({ experience }) {
   return (
     <section id="experience" className="section-padding border-t border-border">
       <div className="section-container">
@@ -59,7 +58,7 @@ export function Experience() {
           {experience.map((job) => {
             const mergedCount = job.contributions.filter((c) => c.status === "merged").length;
             return (
-              <li key={job.org} className="relative">
+              <li key={job.repo} className="relative">
                 <span
                   className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-accent bg-background sm:-left-[47px]"
                   aria-hidden="true"
@@ -83,27 +82,22 @@ export function Experience() {
                           </span>
                         </a>
                       </div>
-                      <p className="font-mono text-xs text-text-tertiary sm:pt-1.5">{job.period}</p>
+                      {job.period && (
+                        <p className="font-mono text-xs text-text-tertiary sm:pt-1.5">{job.period}</p>
+                      )}
                     </div>
 
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {job.stack.map((s) => (
-                        <span key={s} className="chip">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
+                    {job.stack.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {job.stack.map((s) => (
+                          <span key={s} className="chip">
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
-                    <ul className="mt-6 space-y-3">
-                      {job.bullets.map((b) => (
-                        <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-text-secondary">
-                          <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-7">
+                    <div className="mt-6">
                       <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-text-tertiary">
                         Pull requests · {mergedCount} merged · {job.contributions.length - mergedCount} in review
                       </p>
